@@ -41,9 +41,14 @@ td.h{font-size:22px;font-weight:400;font-family:"HanKai","KaiTi","Kaiti SC","STK
 .fr{font-size:34px;font-weight:600}
 .bk .p{font-size:20px;font-weight:600}
 .bk .m{font-size:14px}.bk .t{font-size:12px;color:var(--mu)}
-.big .card{height:320px;max-width:440px;margin:0 auto}
-.big .fr{font-size:110px}
-.big .bk .p{font-size:40px}.big .bk .m{font-size:24px}.big .bk .t{font-size:16px}
+.big .card{width:92%;max-width:720px;height:410px;margin:0 auto;perspective:1800px}
+.big .fr{font-size:120px;line-height:1.15;white-space:nowrap}
+.big .fr.l3{font-size:84px}.big .fr.l5{font-size:62px}
+.big .fr,.big .bk{padding:28px 36px;border-radius:14px}
+.big .bk{gap:16px}
+.big .bk .p{font-size:30px;line-height:1.4}.big .bk .m{font-size:28px;line-height:1.5}.big .bk .t{font-size:19px;line-height:1.5}
+.big .bar.c{margin-top:22px}
+@media(max-width:640px){.big .card{width:100%;height:300px}.big .fr{font-size:84px}.big .fr.l3{font-size:56px}.big .fr.l5{font-size:42px}.big .fr,.big .bk{padding:16px 14px}.big .bk{gap:10px}.big .bk .p{font-size:24px}.big .bk .m{font-size:22px}.big .bk .t{font-size:16px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .qz{max-width:620px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:22px}
 .pg{color:var(--mu);font-size:14px;margin-bottom:6px}
@@ -300,7 +305,7 @@ function hm(){const d=DATA[B+'.'+L];$('#view').innerHTML=`<div class="bn"><div c
 function vc(){$('#view').innerHTML=`<div class="bar"><button class="b" onclick="sayAllVocab()">▶ Nghe tất cả</button><button class="b o" onclick="stopSay()">■ Dừng</button></div>
 <div class="tw"><table><tr><th>STT<th>Chữ Hán<th>Phiên âm<th>Từ loại<th>Nghĩa<th>Cụm từ thường gặp<th>Nghe</tr>${V.map((v,i)=>`<tr><td>${v.n}<td class="h">${v.h}<td class="pinyin">${v.p}<td class="vt">${v.t||'—'}<td class="vm">${v.m}<td class="hc">${v.e||''}<td><button class="sp" onclick="say(V[${i}].h)">🔊</button></tr>`).join('')}</table></div>`}
 let FO=[],FI=0,FM='big';
-function cd(v){return `<div class="card" onclick="this.classList.toggle('f')"><div class="in"><div class="fr">${v.h}</div><div class="bk"><div class="p">${v.p}</div><div class="m">${v.m}</div><div class="t">${v.t||''}</div></div></div></div>`}
+function cd(v){const n=[...v.h.replace(/~/g,'')].length;return `<div class="card" onclick="this.classList.toggle('f')"><div class="in"><div class="fr${n>=5?' l5':n>=3?' l3':''}">${v.h}</div><div class="bk"><div class="p">${v.p}</div><div class="m">${v.m}</div><div class="t">${v.t||''}</div></div></div></div>`}
 function fc(){
  const bar=`<div class="bar"><button class="b o" onclick="FM=FM=='big'?'grid':'big';fc()">${FM=='big'?'Xem tất cả thẻ':'Xem thẻ lớn'}</button><button class="b o" onclick="FO=sh(FO);FI=0;fc()">Xáo trộn</button>${FM=='grid'?'<button class="b" onclick="flAll()">Lật / úp tất cả</button>':''}</div>`;
  $('#view').innerHTML=bar+(FM=='big'?`<div class="big">${cd(FO[FI])}</div><div class="bar c"><button class="b o" onclick="FI=(FI+FO.length-1)%FO.length;fc()">◀</button><span>${FI+1} / ${FO.length}</span><button class="sp" onclick="say(FO[FI].h)">🔊</button><button class="b o" onclick="FI=(FI+1)%FO.length;fc()">▶</button></div>`:`<div class="grid">${FO.map(cd).join('')}</div>`)}
