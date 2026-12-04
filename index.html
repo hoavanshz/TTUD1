@@ -343,10 +343,11 @@ function mt(){
     if(sel){sel.el.classList.remove('sel');if(sel.el===x){sel=null;return}}
     sel={s,el:x};x.classList.add('sel')}});
   MT=setInterval(()=>{const r=Math.max(0,TL-(Date.now()-t0)),bar=$('#mxb'),tx=$('#mxs');if(!bar||!tx){clearInterval(MT);return}bar.style.width=r/TL*100+'%';tx.textContent=Math.ceil(r/1000)+' giây';if(r<=0)end()},100)}}
+const mclash=(a,b)=>{const f=t=>t.split(/[,;(]/)[0].trim(),x=f(a),y=f(b);return a==b||(x&&y&&(x.startsWith(y)||y.startsWith(x)))};
 function mk(k){
  if(k==2)return sh(F).slice(0,8).map(s=>{const[q,a,d,vi]=s.split('|'),o=sh([a,...d.split(',')]);return{q:`<span class="cn">${q}</span><div class="hint">${vi}</div>`,o,a:o.indexOf(a),e:q.replace('＿＿',a)}});
  const P=V.filter(v=>!v.h.includes('~')&&!(k&&'她他了还'.includes(v.h)));
- return sh(P).slice(0,8).map(v=>{const o=sh([v,...sh(P.filter(x=>x!=v&&(k||x.m!=v.m))).slice(0,3)]);return{q:k?'Nghe và chọn chữ đúng':`<span class="cn">${v.h}</span>`,s:k&&v.h,o:o.map(x=>k?`<span class="cn">${x.h}</span>`:x.m),a:o.indexOf(v),e:`${v.h} (<span class="pinyin">${v.p}</span>): ${v.m}`}})}
+ return sh(P).slice(0,8).map(v=>{const o=sh([v,...sh(P.filter(x=>x!=v&&(k||!mclash(x.m,v.m)))).slice(0,3)]);return{q:k?'Nghe và chọn chữ đúng':`<span class="cn">${v.h}</span>`,s:k&&v.h,o:o.map(x=>k?`<span class="cn">${x.h}</span>`:x.m),a:o.indexOf(v),e:`${v.h} (<span class="pinyin">${v.p}</span>): ${v.m}`}})}
 function qz(qs,again){let i=0,s=0;const b=$('#qz');
  (function go(){
   if(i>=qs.length){b.innerHTML=`<div class="rs">${s}/${qs.length}</div><p>${s>=qs.length-1?'Rất tốt!':s>=qs.length/2?'Khá tốt, ôn thêm một chút nhé.':'Hãy xem lại bảng từ vựng rồi làm lại.'}</p><button class="b" id="ag">Làm lại</button>`;$('#ag').onclick=again;return}
@@ -718,7 +719,55 @@ const HD={};`你|亻 nhân đứng (người)|Người 亻 đứng trước mặ
 步|止 chỉ (dừng)
 能|月 nhục (thịt, cơ thể)
 活|氵 thủy (nước)
-放|攵 phộc (đánh nhẹ)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
+放|攵 phộc (đánh nhẹ)
+东|一 nhất (số một)
+买|乙 ất (chữ ất)
+件|亻 nhân đứng (người)
+便|亻 nhân đứng (người)
+共|八 bát (số tám)
+再|冂 quynh (khung)
+别|刂 đao (dao)
+卫|卩 tiết (đốt tre)
+员|口 khẩu (miệng)
+售|口 khẩu (miệng)
+喜|口 khẩu (miệng)
+喝|口 khẩu (miệng)
+奶|女 nữ (phụ nữ)
+宜|宀 miên (mái nhà)
+少|小 tiểu (nhỏ)
+思|心 tâm (tim)
+恤|忄 tâm đứng (tim)
+想|心 tâm (tim)
+意|心 tâm (tim)
+找|扌 thủ (tay)
+斤|斤 cân (cái rìu)
+服|月 nguyệt (trăng, thịt)
+果|木 mộc (cây)
+欢|欠 khiếm (thiếu, ngáp)
+瓜|瓜 qua (quả dưa)
+穿|穴 huyệt (cái hang)
+笔|竹 trúc (tre)
+纸|纟 mịch (sợi tơ)
+舒|舌 thiệt (cái lưỡi)
+色|色 sắc (màu sắc)
+花|艹 thảo (cỏ)
+苹|艹 thảo (cỏ)
+蓝|艹 thảo (cỏ)
+衣|衣 y (áo)
+西|西 tây (phía Tây)
+见|见 kiến (nhìn thấy)
+试|讠 ngôn (lời nói)
+请|讠 ngôn (lời nói)
+货|贝 bối (vỏ sò, của cải)
+贵|贝 bối (vỏ sò, của cải)
+送|辶 sước (bước đi)
+酸|酉 dậu (rượu)
+钱|钅 kim (kim loại)
+问|门 môn (cửa)
+零|雨 vũ (mưa)
+鞋|革 cách (da thuộc)
+颜|页 hiệt (đầu, trang)
+黄|黄 hoàng (màu vàng)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
 
 let WL=[];
 function hn(){WL=V.filter((v,i)=>EX[v.h]&&V.findIndex(x=>x.h==v.h)==i);$('#view').innerHTML=`<div class="wg">${WL.map((v,i)=>`<button class="wt" onclick="op(${i})"><span class="wh${v.h.length>2?' s':''}">${v.h}</span><span class="wp">${v.p}</span></button>`).join('')}</div><div id="md"></div>`}
@@ -728,7 +777,7 @@ function phr(v){
  if(!a.length)return '';
  return `<h4>Các cụm từ thường gặp</h4>`+a.map(x=>{const r=(PH||{})[x];return `<div class="ex" onclick="say(this.dataset.t)" data-t="${x}"><b>${x}</b> 🔊${r?`<div class="hint"><span class="pinyin">${r[0]}</span><br>${r[1]}</div>`:''}</div>`}).join('')}
 function op(i){
- const v=WL[i],cs=[...v.h],ex=EX[v.h];
+ const v=WL[i],cs=[...v.h].filter(c=>/[\u3400-\u9fff]/.test(c)),ex=EX[v.h];
  $('#md').innerHTML=`<div class="mo"><div class="mc"><div class="bar"><button class="b o" onclick="stopSay();$('#md').innerHTML=''">✕ Đóng</button><button class="b o" onclick="op(${(i+WL.length-1)%WL.length})">◀</button><button class="b o" onclick="op(${(i+1)%WL.length})">▶</button></div>
 <div class="mh"><span class="mw">${v.h}</span><div><div class="mp">${v.p} <button class="sp" onclick="say('${v.h}')">🔊</button></div><div>${v.t||''} ${v.m}</div></div></div>
 <div class="inf"><b>Bộ thủ chính:</b> ${cs.map(c=>c+' '+(HD[c]||'').split('|')[0]).join(', ')}</div>
@@ -1803,6 +1852,357 @@ DATA['0.2'].PH=phd(`早上好！|zǎoshang hǎo!|chào buổi sáng!
 请放心吧！|Qǐng fàngxīn ba!|xin hãy yên tâm!
 放心吧|fàngxīn ba|yên tâm đi
 不放心|bú fàngxīn|không yên tâm`);
+DATA['0.3']=(()=>{
+const V=`1|请问|qǐngwèn|động.|xin hỏi|请问老师；请问一下
+1|请|qǐng|động.|xin (mời)|请说
+1|问|wèn|động.|hỏi|问老师；问时间
+2|西瓜|xīguā|danh.|dưa hấu|半个西瓜
+2|瓜|guā|danh.|dưa|一个瓜；买瓜
+3|多少|duōshao|đại.|bao nhiêu|多少人；多少个
+3|多|duō|tính.|nhiều|很多
+3|少|shǎo|tính.|ít|很少
+4|钱|qián|danh.|tiền|有钱；我的钱
+5|斤|jīn|lượng.|cân (1 cân = 1/2 kg)|一斤西瓜
+6|有点儿|yǒudiǎnr|phó.|hơi, có hơi|有点儿大；有点儿多
+7|贵|guì|tính.|đắt|有点儿贵；很贵
+8|大|dà|tính.|lớn|有点儿大；很大；大西瓜
+9|便宜|piányi|tính.|rẻ|很便宜
+10|别的|biéde|đại.|cái khác|别的同学；别的节日；别的班
+11|地方|dìfang|danh.|nơi, chỗ|什么地方；别的地方
+12|要|yào|động.|muốn, cần|要什么；要多少
+13|小|xiǎo|tính.|nhỏ|小苹果；有点儿小；很小
+14|苹果|píngguǒ|danh.|táo|一斤苹果
+15|来|lái|động.|lấy, cho (khi mua hàng); đến|来一个西瓜
+16|一共|yígòng|phó.|tổng cộng|一共多少钱
+17|零钱|língqián|danh.|tiền lẻ|有零钱；没零钱
+18|找|zhǎo|động.|thối tiền|找钱；找您三块二
+19|东西|dōngxi|danh.|đồ vật|什么东西
+20|花|huā|động.|tiêu (tiền), tốn (thời gian)|花钱；花时间
+21|想|xiǎng|động.|muốn|想买；想说
+22|喝|hē|động.|uống|喝咖啡
+23|买|mǎi|động.|mua|买西瓜；买苹果；买咖啡
+24|再|zài|phó.|thêm, lần nữa|再来一个；再说
+25|T恤|T-xù|danh.|áo thun|一件T恤
+26|件|jiàn|lượng.|chiếc, cái (lượng từ cho áo)|一件衣服
+27|售货员|shòuhuòyuán|danh.|người bán hàng|一位售货员
+28|蓝色|lánsè|danh.|màu xanh lam|蓝色的笔
+29|颜色|yánsè|danh.|màu sắc|什么颜色
+30|试|shì|động.|thử|试衣服；试鞋
+30|试衣间|shìyījiān|danh.|phòng thử quần áo|一个试衣间
+30|衣服|yīfu|danh.|quần áo|买衣服；我的衣服
+31|穿|chuān|động.|mặc|穿衣服；试穿
+32|多大号|duō dà hào||cỡ (size) bao nhiêu|穿多大号的衣服
+33|小号|xiǎohào||cỡ nhỏ|没有小号的衣服
+33|~号|hào||cỡ (size)|大号；中号；小号
+34|黄色|huángsè|danh.|màu vàng|黄色的衣服
+35|不好意思|bù hǎoyìsi||xin lỗi|有点儿不好意思
+36|喜欢|xǐhuan|động.|thích|喜欢汉语；喜欢游泳
+37|看|kàn|động.|nhìn, xem|看书
+38|一下|yíxià||một lát|看一下；试一下
+39|双|shuāng|lượng.|đôi, cặp|这双鞋；两双鞋
+40|鞋|xié|danh.|giày|一双鞋
+41|舒服|shūfu|tính.|thoải mái|很舒服；一双舒服的鞋
+42|卫生纸|wèishēngzhǐ|danh.|giấy vệ sinh|一包卫生纸
+42|纸|zhǐ|danh.|giấy|一张纸
+43|笔|bǐ|danh.|bút|一支笔
+43|~笔|bǐ||(loại) bút|铅笔；毛笔
+44|酸奶|suānnǎi|danh.|sữa chua|一瓶酸奶；一盒酸奶
+44|酸|suān|tính.|chua|很酸
+44|奶|nǎi|danh.|sữa|牛奶；羊奶
+45|送|sòng|động.|tặng|送东西；买一送一
+46|看见|kànjiàn|động.|nhìn thấy, bắt gặp|看见老师`.split('\n').map(l=>{const[n,h,p,t,m,e]=l.split('|');return{n,h,p,t,m,e}});
+const F=`＿＿，西瓜多少钱一斤？|请问|一共,喜欢,颜色|Xin hỏi, dưa hấu bao nhiêu tiền một cân?
+这个西瓜两块钱一＿＿。|斤|件,双,号|Hai tệ một cân.
+我没有零钱，您＿＿我吧。|找|买,喝,穿|Tôi không có tiền lẻ, bác thối lại cho tôi nhé.
+这件T恤有点儿大，有没有＿＿的？|小号|零钱,售货员,地方|Áo này hơi rộng, có cỡ nhỏ không?
+我想＿＿一件蓝色的T恤。|买|喝,花,酸|Tôi muốn mua một chiếc áo thun màu xanh lam.
+我想＿＿一杯咖啡。|喝|穿,花,酸|Tôi muốn uống một ly cà phê.
+您在＿＿试这件衣服吧。|试衣间|零钱,颜色,地方|Bạn thử áo này trong phòng thử đồ nhé.
+这双鞋很＿＿，我想买。|舒服|零钱,颜色,东西|Đôi giày này rất thoải mái, tôi muốn mua.
+我不喜欢黄色，我想看＿＿的颜色。|别的|一共,零钱,一下|Tôi không thích màu vàng, tôi muốn xem màu khác.
+我的西瓜两块一斤，别的＿＿都是两块五一斤。|地方|一下,一共,喜欢|Dưa hấu của tôi hai tệ một cân, chỗ khác đều hai tệ rưỡi một cân.
+这个苹果有点儿＿＿，我不想买。|贵|喝,找,试|Quả táo này hơi đắt, tôi không muốn mua.
+我今天＿＿了很多钱。|花|穿,喝,酸|Hôm nay tôi đã tiêu rất nhiều tiền.
+苹果一斤八块，两斤＿＿十六块。|一共|有点儿,一下,再|Táo tám tệ một cân, hai cân tổng cộng mười sáu tệ.
+您想买＿＿件？|哪|一共,一下,零钱|Bạn muốn mua cái nào?
+朋友＿＿我一件T恤。|送|喝,花,穿|Bạn tặng tôi một chiếc áo thun.`.split('\n');
+const G=[
+['块、毛、分 và 元、角、分','元 (yuán) = 块 (kuài)；角 (jiǎo) = 毛 (máo)；分 (fēn)；1 块 = 10 毛 = 100 分','Đơn vị tiền Nhân dân tệ (RMB) trong văn viết là 元、角、分; trong khẩu ngữ thường nói là 块、毛、分. Cách nói giá: số + 块 + số + 毛 + số (+ 分).','十三块五毛二|shísān kuài wǔ máo èr|13,52 tệ;;十三块五|shísān kuài wǔ|13,5 tệ (lược 毛 cuối);;两块零五|liǎng kuài líng wǔ|2,05 tệ;;十三元五角二分|shísān yuán wǔ jiǎo èr fēn|13,52 tệ (văn viết)','Khi chỉ có số hàng đơn vị thì vẫn phải có 块: nói 五块, không nói 五. Số tiền dưới 1 tệ chỉ nói 毛 / 分: 0,52 tệ là 五毛二.'],
+['Cách đọc số: hệ số + hàng số','số + 万 / 千 / 百 / 十 (+ số hàng đơn vị)；hàng đơn vị 个 lược bỏ','Tiếng Trung đọc số bằng cách ghép hệ số với hàng số: 万 (vạn), 千 (nghìn), 百 (trăm), 十 (chục). Khi đọc, hàng đơn vị 个 được lược bỏ: 23695 đọc là 两万三千六百九十五.','两万三千六百九十五|liǎng wàn sān qiān liù bǎi jiǔshí wǔ|23.695;;一百二十八|yìbǎi èrshíbā|128;;二十四块五|èrshísì kuài wǔ|24,5 tệ;;一百五十九块五|yìbǎi wǔshíjiǔ kuài wǔ|159,5 tệ','Đọc theo từng hàng: 128 là 一百 + 二十 + 八, đừng đọc từng chữ số rời rạc như 一二八.'],
+['Đọc số tiền: lược bỏ 毛 / 分, 百块 / 十块','…块五毛 → …块五；…毛二分 → …毛二；…千六百块 → …千六；…百一十块 → …百一','Khi đọc tiền: (1) nếu đơn vị nhỏ nhất là 毛 hoặc 分 thì có thể lược bỏ; (2) nếu sau hàng nghìn hoặc hàng trăm là số tròn thì có thể lược bỏ 百块 hoặc 十块.','五毛二|wǔ máo èr|0,52 tệ (lược 分);;六百一十二块五|liù bǎi yīshí’èr kuài wǔ|612,5 tệ (lược 毛);;一千六|yì qiān liù|1600 tệ (lược 百块);;六百一|liù bǎi yī|610 tệ (lược 十块)','Chỉ lược bỏ đơn vị cuối cùng của số tiền, không lược bỏ đơn vị ở giữa số.'],
+['Thêm 零 khi bỏ qua hàng','… + 零 + số','Khi bỏ qua một hoặc nhiều hàng ở giữa số thì phải thêm 零 để nối.','二百零八块|èr bǎi líng bā kuài|208 tệ;;一千零六块|yì qiān líng liù kuài|1006 tệ;;两块零五|liǎng kuài líng wǔ|2,05 tệ','Dù bỏ qua một hay nhiều hàng liên tiếp, chỉ nói một lần 零: 1006 là 一千零六, không nói 一千零零六.'],
+['两 và 二 khi đọc số tiền','2 + lượng từ → 两；2 đầu số hàng nghìn, hàng vạn → 两；2 trong 十二, 二十 → 二','Số 2 đứng trước lượng từ như 块, hoặc đứng đầu số ở hàng nghìn, hàng vạn thường đọc là 两. Số 2 nằm trong số ghép như 十二, 二十, 二十四 vẫn đọc là 二.','两块一斤|liǎng kuài yì jīn|2 tệ một cân;;两千四百九十八|liǎng qiān sì bǎi jiǔshíbā|2498;;两万七千一百三十四|liǎng wàn qī qiān yì bǎi sānshísì|27.134;;二十四块五|èrshísì kuài wǔ|24,5 tệ','Lỗi hay gặp của người Việt: nói 二块 thay vì 两块. Giá 2 tệ luôn là 两块; còn 22 tệ là 二十二块.'],
+['Lượng từ: 张、本、支、个、件、双、瓶、杯、盒、包','số + lượng từ + danh từ；lượng từ chọn theo hình dạng hoặc vật chứa','Nhiều danh từ có lượng từ riêng: 张 (zhāng) cho vật phẳng, 本 (běn) cho sách đóng quyển, 支 (zhī) cho vật thon dài, 件 (jiàn) cho áo, 双 (shuāng) cho vật đi thành đôi, 个 (gè) cho đa số vật không có hình dạng đặc trưng. Lượng từ còn chọn theo vật chứa: 瓶 (chai), 杯 (ly), 盒 (hộp), 包 (gói).','一张纸|yì zhāng zhǐ|một tờ giấy;;一本书|yì běn shū|một quyển sách;;一支笔|yì zhī bǐ|một cây bút;;一件T恤|yí jiàn T-xù|một chiếc áo thun;;一双鞋|yì shuāng xié|một đôi giày;;一瓶水|yì píng shuǐ|một chai nước;;两杯水|liǎng bēi shuǐ|hai ly nước;;一盒牛奶|yì hé niúnǎi|một hộp sữa;;一包饼干|yì bāo bǐnggān|một gói bánh quy','Giữa số và danh từ phải có lượng từ: nói 一件T恤, không nói 一T恤. Nhớ cặp quen: 件 – áo, 双 – giày, 支 – bút, 张 – giấy.'],
+['这 / 那 / 哪 + (số) + lượng từ','这 / 那 / 哪 + (数) + 量 (+ N)','Khi chỉ rõ món cụ thể, dùng 这 / 那 + lượng từ. Khi hỏi “cái nào”, dùng 哪 + lượng từ. Có thể chen số vào giữa: 这两件, 那三本.','这件T恤|zhè jiàn T-xù|chiếc áo thun này;;那双鞋|nà shuāng xié|đôi giày kia;;您想买哪件？|Nín xiǎng mǎi nǎ jiàn?|Bạn muốn mua cái nào?;;您试试这件吧。|Nín shìshi zhè jiàn ba.|Bạn thử cái này đi.','Hỏi “cái nào” dùng 哪 + lượng từ (哪件), không dùng 什么 (không nói 什么件).'],
+['Hỏi giá: (N +) 多少钱 + 一 + 量','N + 多少钱？；(N +) 多少钱 + 一 + 量？；(N +) 一 + 量 + 多少钱？','Hỏi giá một món: N + 多少钱？ Hỏi đơn giá (giá một đơn vị): (N +) 多少钱 + 一 + lượng từ, hoặc (N +) 一 + lượng từ + 多少钱.','书多少钱？|Shū duōshao qián?|Sách bao nhiêu tiền?;;苹果多少钱一斤？|Píngguǒ duōshao qián yì jīn?|Táo bao nhiêu tiền một cân?;;水一瓶多少钱？|Shuǐ yì píng duōshao qián?|Nước một chai bao nhiêu tiền?;;T恤多少钱一件？|T-xù duōshao qián yí jiàn?|Áo thun bao nhiêu tiền một chiếc?','Câu đã có 多少 thì không thêm 吗: không nói 苹果多少钱吗？ Hỏi tổng cộng dùng 一共多少钱？'],
+['Nói giá: [giá] + 一 + 量 / 一 + 量 + [giá]','(N +) [价格] + 一 + 量；(N +) 一 + 量 + [价格]','Trả lời đơn giá: nói giá trước rồi 一 + lượng từ, hoặc nói 一 + lượng từ trước rồi nói giá. Hai cách nghĩa như nhau.','两块钱一斤。|Liǎng kuài qián yì jīn.|Hai tệ một cân.;;一斤两块钱。|Yì jīn liǎng kuài qián.|Một cân hai tệ.;;五元一斤|wǔ yuán yì jīn|năm tệ một cân;;一瓶一块八|yì píng yí kuài bā|một chai 1,8 tệ','Giá 2 tệ nhớ nói 两块, không nói 二块. Cả 两块一斤 và 一斤两块 đều đúng.'],
+['有点儿 / 很 + Adj / V (tâm lý)','有点儿 + Adj / V[心理]；很 + Adj / V[心理]','有点儿 biểu thị mức độ hơi lệch so với mong đợi, thường dùng cho điều không như ý (有点儿贵 = hơi đắt, chưa vừa lòng). 很 khi đọc nhấn mạnh biểu thị mức độ khá cao; với động từ tâm lý như 想, 喜欢 cũng dùng 很 + V.','苹果八块一斤，有点儿贵。|Píngguǒ bā kuài yì jīn, yǒudiǎnr guì.|Táo tám tệ một cân, hơi đắt.;;西瓜八毛一斤，很便宜。|Xīguā bā máo yì jīn, hěn piányi.|Dưa hấu tám hào một cân, rất rẻ.;;他有点儿不高兴。|Tā yǒudiǎnr bù gāoxìng.|Anh ấy hơi không vui.;;他很不高兴。|Tā hěn bù gāoxìng.|Anh ấy rất không vui.;;我很想喝咖啡。|Wǒ hěn xiǎng hē kāfēi.|Tôi rất muốn uống cà phê.','Điều tốt, vừa ý thì dùng 很 (很便宜, 很舒服), không dùng 有点儿. 有点儿 đứng ngay trước tính từ hoặc động từ tâm lý.'],
+['一共 + số lượng (+ N)','一共 + 数量 (+ N)','一共 biểu thị tổng số, dùng khi tính tiền hoặc đếm tổng người, vật. Từ hàng chục trở lên, khẩu ngữ đôi khi có thể lược lượng từ; nhưng nếu chỉ có số hàng đơn vị thì nhất định không được lược lượng từ.','一共多少钱？|Yígòng duōshao qián?|Tổng cộng bao nhiêu tiền?;;我家一共六口人。|Wǒ jiā yígòng liù kǒu rén.|Nhà tôi tổng cộng có sáu người.;;一共一百二十六块。|Yígòng yìbǎi èrshíliù kuài.|Tổng cộng 126 tệ.;;一共五块。|Yígòng wǔ kuài.|Tổng cộng 5 tệ.','Không nói 一共五 (thiếu 块); phải nói 一共五块. 一共 đứng trước động từ: 我们一共有五个人, không nói 我们有一共五个人.'],
+['V / Adj + 不 / 没 + V / Adj ？','V + 不 + V？；有 + 没 + 有？；Adj + 不 + Adj？','Đặt hình thức khẳng định và phủ định cạnh nhau để tạo câu hỏi, người nghe trả lời có hoặc không. Phủ định thường dùng 不; riêng 有 dùng 没: 有没有. Với từ hai âm tiết, phần khẳng định đôi khi chỉ giữ âm tiết đầu: 高不高兴.','你有没有零钱？|Nǐ yǒu méiyǒu língqián?|Bạn có tiền lẻ không?;;西瓜贵不贵？|Xīguā guì bu guì?|Dưa hấu có đắt không?;;你买不买东西？|Nǐ mǎi bu mǎi dōngxi?|Bạn có mua đồ không?;;你今天高不高兴？|Nǐ jīntiān gāo bu gāoxìng?|Hôm nay bạn có vui không?','Câu dạng V不V đã là câu hỏi nên không thêm 吗: không nói 你买不买东西吗？ Hỏi có hay không dùng 有没有, không nói 有不有.'],
+['想 + V','想 + V；不想 + V；很想 + V','Biểu thị mong muốn, ý định. Dạng phủ định là 不想 + V. Muốn nhấn mạnh mức độ có thể nói 很想 + V.','莉莉很想再买一件衣服。|Lìlì hěn xiǎng zài mǎi yí jiàn yīfu.|Lily rất muốn mua thêm một cái áo.;;马克不想睡觉。|Mǎkè bù xiǎng shuìjiào.|Mark không muốn ngủ.;;我想买一双鞋。|Wǒ xiǎng mǎi yì shuāng xié.|Tôi muốn mua một đôi giày.','Phủ định của 想 là 不想; không dùng 没想 để nói “không muốn” (没想 mang nghĩa “chưa nghĩ tới”).'],
+['V V / V 一下','VV (试试、看看)；V + 一下 (试一下、看一下)','Một số động từ có thể lặp lại hoặc thêm 一下 để biểu thị hành động ngắn, làm thử một chút. Khi đề nghị hoặc yêu cầu, cách nói này làm ngữ khí nhẹ nhàng, lịch sự hơn.','您试试这件吧。|Nín shìshi zhè jiàn ba.|Bạn thử cái này đi.;;我再看一下吧。|Wǒ zài kàn yíxià ba.|Để tôi xem thêm một chút nhé.;;你说一下吧。|Nǐ shuō yíxià ba.|Bạn nói một chút đi.;;我想试试这件T恤。|Wǒ xiǎng shìshi zhè jiàn T-xù.|Tôi muốn thử chiếc áo thun này.','Chỉ dùng một trong hai cách, không chồng lên nhau: không nói 试试一下. Âm tiết lặp lại đọc nhẹ: 试试 shìshi.'],
+['再 + V + số lượng (+ N)','再 + V + 数量 (+ N)','Biểu thị yêu cầu hoặc đề nghị lặp lại một hành động (chưa xảy ra).','你再来一斤苹果吧。|Nǐ zài lái yì jīn píngguǒ ba.|Bạn cho thêm một cân táo nhé.;;我想再买一个本子。|Wǒ xiǎng zài mǎi yí gè běnzi.|Tôi muốn mua thêm một quyển vở.;;再买两瓶水吧。|Zài mǎi liǎng píng shuǐ ba.|Mua thêm hai chai nước nhé.','Kể việc đã xảy ra thì không dùng 再 theo nghĩa này: không nói 他再吃了一个苹果 (đây không phải yêu cầu hay đề nghị). Số lượng đặt sau động từ: 再买两瓶水.'],
+['要 / 来 + số lượng + N','要 + 数量 + N；来 + 数量 + N；您要几 / 多少 (+ 量)？','Khi mua hàng, dùng 要 (muốn lấy) hoặc 来 (cho tôi, lấy) để nói món cần mua. Người bán hỏi số lượng bằng 几 + lượng từ hoặc 多少.','我要半个西瓜吧。|Wǒ yào bàn gè xīguā ba.|Cho tôi nửa quả dưa hấu nhé.;;来两斤苹果。|Lái liǎng jīn píngguǒ.|Cho (lấy) hai cân táo.;;您要几个？|Nín yào jǐ gè?|Bạn lấy mấy cái?;;您要多少？|Nín yào duōshao?|Bạn lấy bao nhiêu?','Câu 您要几个？ và 您要多少？ đã có từ hỏi nên không thêm 吗. 来 + số lượng là cách nói khi mua hàng, khác với 来 nghĩa “đến”.'],
+['您穿多大号的？ và N + 的','S + 穿 + 多大 (号) + 的 (+ N)？；A + 的 (lược N)','Hỏi cỡ quần áo: 您穿多大号的？ Trả lời: 我穿 M 号的. Khi hai bên đã biết nói về món gì, có thể bỏ danh từ sau 的: 小号的 (= 小号的衣服), 黄色的 (= 黄色的衣服). Cỡ L, M, S nói là 大号, 中号, 小号.','您穿多大号的？|Nín chuān duō dà hào de?|Bạn mặc cỡ bao nhiêu?;;我一般穿M号的。|Wǒ yìbān chuān M hào de.|Tôi thường mặc cỡ M.;;有没有小号的？|Yǒu méiyǒu xiǎohào de?|Có cỡ nhỏ không?;;黄色的有。|Huángsè de yǒu.|Màu vàng thì có.','Bỏ danh từ nhưng phải giữ 的: nói 黄色的有, không nói 黄色有.']];
+const GA=`苹果八块一斤，＿＿贵。|有点儿|一共,再,一下|Hơi đắt (không như ý).
+西瓜八毛一斤，＿＿便宜。|很|有点儿,一共,再|Rất rẻ (khen).
+你们班＿＿有多少个学生？|一共|有点儿,一下,再|Hỏi tổng số học sinh trong lớp.
+您想买＿＿件？|哪|什么,都,也|Hỏi chọn một cái trong số những cái đang có.
+这件T恤有点儿大，有＿＿有小号的？|没|不,很,再|Hỏi có hay không: 有没有.
+你喜欢＿＿喜欢蓝色？|不|没,很,再|Hỏi thích hay không: 喜欢不喜欢.
+我很＿＿买一件T恤。|想|再,一下,一共|Tôi rất muốn mua một chiếc áo thun.
+这件有点儿大，您＿＿试试那件吧。|再|一共,很,没|Đề nghị thử thêm một cái nữa.
+您试＿＿这件吧。|一下|一共,再,有点儿|Đề nghị thử một chút, ngữ khí nhẹ.
+苹果也＿＿两斤。|来|看,喝,穿|Táo cũng cho (lấy) hai cân.
+我＿＿半个小的吧。|要|穿,喝,看|Tôi lấy nửa quả nhỏ nhé.`.split('\n');
+const GB=`西瓜多少钱一斤？|Đúng|Đúng: hỏi đơn giá dùng 多少钱 + 一 + lượng từ.
+一共五。|Sai|Chỉ có số hàng đơn vị thì không được lược lượng từ: 一共五块。
+西瓜二块一斤。|Sai|Số 2 trước lượng từ 块 phải đọc là 两: 两块一斤。
+你买不买东西吗？|Sai|Câu dạng V不V đã là câu hỏi, không thêm 吗: 你买不买东西？
+你有不有小号的？|Sai|Hỏi có hay không dùng 有没有: 你有没有小号的？
+这件T恤有点儿大。|Đúng|Đúng: 有点儿 + Adj chỉ mức hơi lệch so với mong đợi (hơi rộng).
+他再吃了一个苹果。|Sai|再 dùng khi yêu cầu hoặc đề nghị lặp lại hành động; đây là việc đã xảy ra nên không dùng 再 như vậy.
+你再来一斤苹果吧。|Đúng|Đúng: 再 + V + 数量 + N dùng để đề nghị lặp lại hành động.
+您试试一下这件吧。|Sai|试试 và 一下 đều làm nhẹ ngữ khí, chỉ dùng một: 您试试这件吧 hoặc 您试一下这件吧。
+我们有一共五个人。|Sai|一共 đứng trước động từ: 我们一共有五个人。
+马克不想睡觉。|Đúng|Đúng: phủ định của 想 là 不想.
+我想买一件鞋。|Sai|Giày đi theo đôi nên dùng 双: 我想买一双鞋。
+我想买一件T恤。|Đúng|Đúng: T恤 là áo nên dùng lượng từ 件.`.split('\n');
+const GC=`一共二十四块五。|一共多少钱？
+两块钱一斤。|西瓜多少钱一斤？
+我要半个小的。|您要多少？
+我一般穿M号的。|您穿多大号的？
+没有小号的。|有没有小号的？
+我想买这件。|您想买哪件？
+有点儿大。|这件大不大？
+我不喜欢黄色。|你喜欢黄色吗？`.split('\n');
+const RD=[{t:'Bài khóa 1',L:`金志英：您好！请问西瓜多少钱？
+小贩：一斤两块钱。
+金志英：有点儿贵。
+小贩：我的西瓜大，两块一斤很便宜，别的地方都是两块五一斤。您要多少？
+金志英：我要半个小的吧，苹果也来两斤。一共多少钱？
+小贩：二十四块五。
+金志英：我没有零钱。这是五十，您找我吧。`,Q:`小贩的西瓜多少钱一斤？|两块一斤|两块五一斤,五块一斤,一块二一斤
+别的地方的西瓜多少钱一斤？|两块五一斤|两块一斤,三块一斤,五块一斤
+金志英说西瓜贵还是便宜？|有点儿贵|很便宜,很大,有点儿小
+金志英要多少西瓜？|半个小的|一个大的,两斤,半个大的
+金志英还要什么？|两斤苹果|一斤苹果,两个西瓜,半个苹果
+西瓜和苹果一共多少钱？|二十四块五|二十五块五,二十四块,四十二块五
+小贩找金志英多少钱？|二十五块五|二十四块五,二十五块,二十六块五
+金志英有没有零钱？|没有|有,有很多,不知道`},
+{t:'Bài khóa 2',L:`莉莉：请问，T恤多少钱一件？
+售货员：一百二十八一件。您想买哪件？
+莉莉：这件蓝色的颜色好，我想试试这件。
+售货员：您穿多大号的？
+莉莉：我一般穿M号的。
+售货员：您试试这件吧。试衣间在那儿。
+旁白：莉莉从试衣间出来。
+莉莉：有点儿大，有没有小号的？
+售货员：没有小号的。黄色的有，您再试试这件。
+莉莉：不好意思，我不喜欢黄色，我再看一下吧。`,Q:`莉莉想买什么？|T恤|西瓜,鞋,苹果
+T恤多少钱一件？|一百二十八块|一百八十二块,一百二十块,二百一十八块
+莉莉一般穿多大号的？|M号|大号,小号,S号
+莉莉说那件T恤有点儿大还是有点儿小？|有点儿大|有点儿小,有点儿贵,有点儿便宜
+售货员有小号的吗？|没有|有,有一件,不知道
+售货员让莉莉再试什么颜色的？|黄色的|蓝色的,红色的,白色的
+莉莉喜欢黄色吗？|不喜欢|喜欢,很喜欢,不知道
+莉莉花没花钱？|没花钱|花了钱,花了一百二十八块,花了五十块`}];
+const RP=[`Nín hǎo! Qǐngwèn xīguā duōshao qián?
+Yì jīn liǎng kuài qián.
+Yǒudiǎnr guì.
+Wǒ de xīguā dà, liǎng kuài yì jīn hěn piányi, biéde dìfang dōu shì liǎng kuài wǔ yì jīn. Nín yào duōshao?
+Wǒ yào bàn gè xiǎo de ba, píngguǒ yě lái liǎng jīn. Yígòng duōshao qián?
+Èrshísì kuài wǔ.
+Wǒ méiyǒu língqián. Zhè shì wǔshí, nín zhǎo wǒ ba.`,`Qǐngwèn, T-xù duōshao qián yí jiàn?
+Yìbǎi èrshíbā yí jiàn. Nín xiǎng mǎi nǎ jiàn?
+Zhè jiàn lánsè de yánsè hǎo, wǒ xiǎng shìshi zhè jiàn.
+Nín chuān duō dà hào de?
+Wǒ yìbān chuān M hào de.
+Nín shìshi zhè jiàn ba. Shìyījiān zài nàr.
+Lìlì cóng shìyījiān chūlai.
+Yǒudiǎnr dà, yǒu méiyǒu xiǎohào de?
+Méiyǒu xiǎohào de. Huángsè de yǒu, nín zài shìshi zhè jiàn.
+Bù hǎoyìsi, wǒ bù xǐhuan huángsè, wǒ zài kàn yíxià ba.`].map(x=>x.split('\n'));
+const LI=`请问，西瓜多少钱一斤？两块五一斤。|Dưa hấu giá bao nhiêu một cân?|2,5 tệ một cân|2 tệ một cân,5 tệ một cân,25 tệ một cân
+我买一斤苹果和一瓶酸奶，一共十三块五。|Tổng cộng phải trả bao nhiêu?|13 tệ 5 hào|13 tệ 5 xu,30 tệ 5 hào,15 tệ 3 hào
+这件T恤一百二十八块。|Chiếc áo thun giá bao nhiêu?|128 tệ|182 tệ,108 tệ,218 tệ
+我一般穿M号的，这件有点儿大。|Người nói thấy chiếc áo thế nào?|Hơi rộng|Hơi chật,Hơi đắt,Hơi rẻ
+有没有小号的？没有小号的，黄色的有。|Cửa hàng còn những gì?|Không có cỡ nhỏ nhưng có màu vàng|Có cỡ nhỏ nhưng không có màu vàng,Có cả cỡ nhỏ và màu vàng,Không có cả cỡ nhỏ lẫn màu vàng
+我不喜欢黄色，我喜欢蓝色。|Người nói thích màu gì?|Xanh lam|Vàng,Đỏ,Trắng
+我没有零钱，这是五十，您找我吧。|Người nói nhờ người bán làm gì?|Thối tiền thừa lại|Tặng thêm đồ,Đổi sang cỡ khác,Giảm giá
+这双鞋很舒服，我想再看一下。|Người nói nghĩ gì về đôi giày?|Rất thoải mái và muốn xem thêm|Hơi đắt và không muốn mua,Hơi chật nên không mua nữa,Rất rẻ và mua luôn
+苹果八块一斤，有点儿贵。|Người nói thấy táo thế nào?|Hơi đắt|Rất rẻ,Hơi nhỏ,Hơi chua
+您要多少？我要半个小西瓜。|Người nói muốn mua gì?|Nửa quả dưa hấu nhỏ|Một quả dưa hấu nhỏ,Nửa quả dưa hấu to,Nửa cân táo`.split('\n');
+const S=`西瓜 多少 钱 一 斤|西瓜多少钱一斤？|Dưa hấu bao nhiêu tiền một cân?|Xīguā duōshao qián yì jīn?
+请问 苹果 多少 钱|请问苹果多少钱？|Xin hỏi táo bao nhiêu tiền?|Qǐngwèn píngguǒ duōshao qián?
+这 个 西瓜 有点儿 贵|这个西瓜有点儿贵。|Quả dưa hấu này hơi đắt.|Zhège xīguā yǒudiǎnr guì.
+两 块 一 斤 很 便宜|两块一斤很便宜。|Hai tệ một cân rất rẻ.|Liǎng kuài yì jīn hěn piányi.
+我 要 半 个 小 的|我要半个小的。|Tôi lấy nửa quả nhỏ.|Wǒ yào bàn gè xiǎo de.
+苹果 也 来 两 斤|苹果也来两斤。|Táo cũng cho hai cân.|Píngguǒ yě lái liǎng jīn.
+一共 多少 钱|一共多少钱？|Tổng cộng bao nhiêu tiền?|Yígòng duōshao qián?
+我 没有 零钱|我没有零钱。|Tôi không có tiền lẻ.|Wǒ méiyǒu língqián.
+这 是 五十 您 找 我 吧|这是五十，您找我吧。|Đây là năm mươi, bác thối lại cho tôi nhé.|Zhè shì wǔshí, nín zhǎo wǒ ba.
+您 穿 多 大 号 的|您穿多大号的？|Bạn mặc cỡ bao nhiêu?|Nín chuān duō dà hào de?
+我 想 试试 这 件 T恤|我想试试这件T恤。|Tôi muốn thử chiếc áo thun này.|Wǒ xiǎng shìshi zhè jiàn T-xù.
+有 没有 小号 的|有没有小号的？|Có cỡ nhỏ không?|Yǒu méiyǒu xiǎohào de?
+我 不 喜欢 黄色|我不喜欢黄色。|Tôi không thích màu vàng.|Wǒ bù xǐhuan huángsè.
+我 再 看 一下 吧|我再看一下吧。|Để tôi xem thêm một chút nhé.|Wǒ zài kàn yíxià ba.`.split('\n').map(l=>l.split('|'));
+const EX={};`请问|请问，西瓜多少钱一斤？|Qǐngwèn, xīguā duōshao qián yì jīn?|Xin hỏi, dưa hấu bao nhiêu tiền một cân?
+请|请您试试这件吧。|Qǐng nín shìshi zhè jiàn ba.|Mời bạn thử cái này đi.
+问|我想问一下老师。|Wǒ xiǎng wèn yíxià lǎoshī.|Tôi muốn hỏi thầy một chút.
+西瓜|这个西瓜很大。|Zhège xīguā hěn dà.|Quả dưa hấu này rất to.
+瓜|那个瓜有点儿小。|Nàge guā yǒudiǎnr xiǎo.|Quả dưa kia hơi nhỏ.
+多少|你有多少朋友？|Nǐ yǒu duōshao péngyou?|Bạn có bao nhiêu người bạn?
+多|我家的苹果多，西瓜少。|Wǒ jiā de píngguǒ duō, xīguā shǎo.|Nhà tôi táo nhiều, dưa hấu ít.
+少|我的钱有点儿少。|Wǒ de qián yǒudiǎnr shǎo.|Tiền của tôi hơi ít.
+钱|这件T恤多少钱？|Zhè jiàn T-xù duōshao qián?|Chiếc áo thun này bao nhiêu tiền?
+斤|我要两斤苹果。|Wǒ yào liǎng jīn píngguǒ.|Tôi lấy hai cân táo.
+有点儿|我有点儿不高兴。|Wǒ yǒudiǎnr bù gāoxìng.|Tôi hơi không vui.
+贵|这个西瓜贵，那个便宜。|Zhège xīguā guì, nàge piányi.|Quả dưa hấu này đắt, quả kia rẻ.
+大|我的西瓜大，你的西瓜小。|Wǒ de xīguā dà, nǐ de xīguā xiǎo.|Dưa hấu của tôi to, dưa hấu của bạn nhỏ.
+便宜|苹果便宜，西瓜贵。|Píngguǒ piányi, xīguā guì.|Táo rẻ, dưa hấu đắt.
+别的|我不喜欢这个，我想看别的。|Wǒ bù xǐhuan zhège, wǒ xiǎng kàn biéde.|Tôi không thích cái này, tôi muốn xem cái khác.
+地方|这个地方的西瓜很大。|Zhège dìfang de xīguā hěn dà.|Dưa hấu ở chỗ này rất to.
+要|我要一斤苹果。|Wǒ yào yì jīn píngguǒ.|Tôi lấy một cân táo.
+小|我想买小的。|Wǒ xiǎng mǎi xiǎo de.|Tôi muốn mua cái nhỏ.
+苹果|这个苹果很大。|Zhège píngguǒ hěn dà.|Quả táo này rất to.
+来|来一斤苹果吧。|Lái yì jīn píngguǒ ba.|Cho tôi một cân táo nhé.
+一共|苹果和西瓜一共三十块。|Píngguǒ hé xīguā yígòng sānshí kuài.|Táo và dưa hấu tổng cộng ba mươi tệ.
+零钱|我的零钱不多。|Wǒ de língqián bù duō.|Tiền lẻ của tôi không nhiều.
+找|您找我三块五吧。|Nín zhǎo wǒ sān kuài wǔ ba.|Bác thối lại cho tôi 3,5 tệ nhé.
+东西|我想买东西。|Wǒ xiǎng mǎi dōngxi.|Tôi muốn đi mua đồ.
+花|我花了五十块。|Wǒ huā le wǔshí kuài.|Tôi đã tiêu năm mươi tệ.
+想|我很想认识你。|Wǒ hěn xiǎng rènshi nǐ.|Tôi rất muốn làm quen với bạn.
+喝|你想喝什么？|Nǐ xiǎng hē shénme?|Bạn muốn uống gì?
+买|他买了一双鞋。|Tā mǎi le yì shuāng xié.|Anh ấy đã mua một đôi giày.
+再|你再试试这件吧。|Nǐ zài shìshi zhè jiàn ba.|Bạn thử thêm cái này đi.
+T恤|我有一件蓝色的T恤。|Wǒ yǒu yí jiàn lánsè de T-xù.|Tôi có một chiếc áo thun màu xanh lam.
+件|我想买一件黄色的衣服。|Wǒ xiǎng mǎi yí jiàn huángsè de yīfu.|Tôi muốn mua một cái áo màu vàng.
+售货员|我认识那个售货员。|Wǒ rènshi nàge shòuhuòyuán.|Tôi quen nhân viên bán hàng đó.
+蓝色|我喜欢蓝色。|Wǒ xǐhuan lánsè.|Tôi thích màu xanh lam.
+颜色|这件T恤的颜色很好。|Zhè jiàn T-xù de yánsè hěn hǎo.|Màu của chiếc áo thun này rất đẹp.
+试|我想试这件T恤。|Wǒ xiǎng shì zhè jiàn T-xù.|Tôi muốn thử chiếc áo thun này.
+试衣间|试衣间在那儿。|Shìyījiān zài nàr.|Phòng thử đồ ở đằng kia.
+衣服|马克的衣服都很大。|Mǎkè de yīfu dōu hěn dà.|Quần áo của Mark đều rất rộng.
+穿|我一般穿M号。|Wǒ yìbān chuān M hào.|Tôi thường mặc cỡ M.
+多大号|请问，您要多大号的？|Qǐngwèn, nín yào duō dà hào de?|Xin hỏi, bạn lấy cỡ bao nhiêu?
+小号|我想试试小号的。|Wǒ xiǎng shìshi xiǎohào de.|Tôi muốn thử cỡ nhỏ.
+黄色|黄色的鞋我也喜欢。|Huángsè de xié wǒ yě xǐhuan.|Giày màu vàng tôi cũng thích.
+不好意思|不好意思，我没有零钱。|Bù hǎoyìsi, wǒ méiyǒu língqián.|Xin lỗi, tôi không có tiền lẻ.
+喜欢|我喜欢这双鞋。|Wǒ xǐhuan zhè shuāng xié.|Tôi thích đôi giày này.
+看|我想看那件衣服。|Wǒ xiǎng kàn nà jiàn yīfu.|Tôi muốn xem cái áo kia.
+一下|我想认识一下你的朋友。|Wǒ xiǎng rènshi yíxià nǐ de péngyou.|Tôi muốn làm quen với bạn của bạn một chút.
+双|她买了一双蓝色的鞋。|Tā mǎi le yì shuāng lánsè de xié.|Cô ấy mua một đôi giày màu xanh lam.
+鞋|我的鞋有点儿小。|Wǒ de xié yǒudiǎnr xiǎo.|Giày của tôi hơi nhỏ.
+舒服|这双鞋舒服，也便宜。|Zhè shuāng xié shūfu, yě piányi.|Đôi giày này thoải mái, cũng rẻ.
+卫生纸|我想买两包卫生纸。|Wǒ xiǎng mǎi liǎng bāo wèishēngzhǐ.|Tôi muốn mua hai gói giấy vệ sinh.
+纸|我有两张纸。|Wǒ yǒu liǎng zhāng zhǐ.|Tôi có hai tờ giấy.
+笔|我有三支笔。|Wǒ yǒu sān zhī bǐ.|Tôi có ba cây bút.
+酸奶|我想喝酸奶。|Wǒ xiǎng hē suānnǎi.|Tôi muốn uống sữa chua.
+酸|这个苹果有点儿酸。|Zhège píngguǒ yǒudiǎnr suān.|Quả táo này hơi chua.
+奶|我早上喝奶。|Wǒ zǎoshang hē nǎi.|Buổi sáng tôi uống sữa.
+送|朋友送我一件T恤。|Péngyou sòng wǒ yí jiàn T-xù.|Bạn tặng tôi một chiếc áo thun.
+看见|我看见马克了。|Wǒ kànjiàn Mǎkè le.|Tôi nhìn thấy Mark rồi.`.split('\n').forEach(l=>{const[k,...r]=l.split('|');EX[k]=r});
+return{zh:'一共多少钱',py:'Yígòng duōshao qián',tt:'一共多少钱',ttl:`<ruby>第<rt>Dì</rt></ruby><ruby>4<rt>&nbsp;</rt></ruby><ruby>课<rt>kè</rt></ruby> <ruby>一<rt>Yí</rt></ruby><ruby>共<rt>gòng</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>少<rt>shao</rt></ruby><ruby>钱<rt>qián</rt></ruby>`,vi:'Bài 4: Tổng cộng bao nhiêu tiền?',goals:`
+<li>Hỏi giá, nói giá và hỏi tổng tiền: 西瓜多少钱一斤？两块一斤。一共多少钱？</li>
+<li>Nói và đọc số tiền: 块、毛、分; 十三块五毛二、两块零五、二百零八块.</li>
+<li>Dùng lượng từ và 这 / 那 / 哪 + lượng từ khi mua hàng: 一件T恤、一双鞋、您想买哪件？</li>
+<li>Nói mức độ của giá cả, kích cỡ: 有点儿贵、很便宜、有点儿大.</li>
+<li>Nêu yêu cầu khi mua hàng: 我要半个小的、苹果也来两斤、您穿多大号的？</li>
+<li>Hỏi có hay không: V / Adj + 不 / 没 + V / Adj (有没有小号的？).</li>
+<li>Diễn đạt mong muốn, đề nghị nhẹ nhàng và yêu cầu lặp lại: 想 + V、VV / V一下、再 + V + số lượng.</li>`,V,F,G,GA,GB,GC,RD,RP,LI,S,EX}})();
+DATA['0.3'].PH=phd(`请问老师|qǐngwèn lǎoshī|xin hỏi thầy (cô)
+请问一下|qǐngwèn yíxià|xin hỏi một chút
+请说|qǐng shuō|xin hãy nói
+问老师|wèn lǎoshī|hỏi thầy (cô)
+问时间|wèn shíjiān|hỏi thời gian
+半个西瓜|bàn gè xīguā|nửa quả dưa hấu
+一个瓜|yí gè guā|một quả dưa
+买瓜|mǎi guā|mua dưa
+多少人|duōshao rén|bao nhiêu người
+多少个|duōshao gè|bao nhiêu cái
+很多|hěn duō|rất nhiều
+很少|hěn shǎo|rất ít
+有钱|yǒu qián|có tiền
+我的钱|wǒ de qián|tiền của tôi
+一斤西瓜|yì jīn xīguā|một cân dưa hấu
+有点儿大|yǒudiǎnr dà|hơi to
+有点儿多|yǒudiǎnr duō|hơi nhiều
+有点儿贵|yǒudiǎnr guì|hơi đắt
+很贵|hěn guì|rất đắt
+很大|hěn dà|rất to
+大西瓜|dà xīguā|quả dưa hấu to
+很便宜|hěn piányi|rất rẻ
+别的同学|biéde tóngxué|bạn học khác
+别的节日|biéde jiérì|ngày lễ khác
+别的班|biéde bān|lớp khác
+什么地方|shénme dìfang|nơi nào, chỗ nào
+别的地方|biéde dìfang|nơi khác
+要什么|yào shénme|muốn (lấy) gì
+要多少|yào duōshao|muốn (lấy) bao nhiêu
+小苹果|xiǎo píngguǒ|quả táo nhỏ
+有点儿小|yǒudiǎnr xiǎo|hơi nhỏ
+很小|hěn xiǎo|rất nhỏ
+一斤苹果|yì jīn píngguǒ|một cân táo
+来一个西瓜|lái yí gè xīguā|cho một quả dưa hấu
+一共多少钱|yígòng duōshao qián|tổng cộng bao nhiêu tiền
+有零钱|yǒu língqián|có tiền lẻ
+没零钱|méi língqián|không có tiền lẻ
+找钱|zhǎo qián|thối tiền
+找您三块二|zhǎo nín sān kuài èr|thối lại cho bác 3,2 tệ
+什么东西|shénme dōngxi|cái gì, đồ gì
+花钱|huā qián|tiêu tiền
+花时间|huā shíjiān|tốn thời gian
+想买|xiǎng mǎi|muốn mua
+想说|xiǎng shuō|muốn nói
+喝咖啡|hē kāfēi|uống cà phê
+买西瓜|mǎi xīguā|mua dưa hấu
+买苹果|mǎi píngguǒ|mua táo
+买咖啡|mǎi kāfēi|mua cà phê
+再来一个|zài lái yí gè|cho thêm một cái nữa
+再说|zàishuō|để sau hãy nói
+一件T恤|yí jiàn T-xù|một chiếc áo thun
+一件衣服|yí jiàn yīfu|một cái áo
+一位售货员|yí wèi shòuhuòyuán|một nhân viên bán hàng
+蓝色的笔|lánsè de bǐ|cây bút màu xanh lam
+什么颜色|shénme yánsè|màu gì
+试衣服|shì yīfu|thử quần áo
+试鞋|shì xié|thử giày
+一个试衣间|yí gè shìyījiān|một phòng thử đồ
+买衣服|mǎi yīfu|mua quần áo
+我的衣服|wǒ de yīfu|quần áo của tôi
+穿衣服|chuān yīfu|mặc quần áo
+试穿|shìchuān|mặc thử
+穿多大号的衣服|chuān duō dà hào de yīfu|mặc quần áo cỡ bao nhiêu
+没有小号的衣服|méiyǒu xiǎohào de yīfu|không có quần áo cỡ nhỏ
+大号|dàhào|cỡ lớn
+中号|zhōnghào|cỡ vừa
+小号|xiǎohào|cỡ nhỏ
+黄色的衣服|huángsè de yīfu|quần áo màu vàng
+有点儿不好意思|yǒudiǎnr bù hǎoyìsi|hơi ngại
+喜欢汉语|xǐhuan Hànyǔ|thích tiếng Trung
+喜欢游泳|xǐhuan yóuyǒng|thích bơi
+看书|kàn shū|đọc sách
+看一下|kàn yíxià|xem một lát
+试一下|shì yíxià|thử một chút
+这双鞋|zhè shuāng xié|đôi giày này
+两双鞋|liǎng shuāng xié|hai đôi giày
+一双鞋|yì shuāng xié|một đôi giày
+很舒服|hěn shūfu|rất thoải mái
+一双舒服的鞋|yì shuāng shūfu de xié|một đôi giày thoải mái
+一包卫生纸|yì bāo wèishēngzhǐ|một gói giấy vệ sinh
+一张纸|yì zhāng zhǐ|một tờ giấy
+一支笔|yì zhī bǐ|một cây bút
+铅笔|qiānbǐ|bút chì
+毛笔|máobǐ|bút lông
+一瓶酸奶|yì píng suānnǎi|một chai sữa chua
+一盒酸奶|yì hé suānnǎi|một hộp sữa chua
+很酸|hěn suān|rất chua
+牛奶|niúnǎi|sữa bò
+羊奶|yángnǎi|sữa dê
+送东西|sòng dōngxi|tặng đồ
+买一送一|mǎi yí sòng yī|mua một tặng một
+看见老师|kànjiàn lǎoshī|nhìn thấy thầy (cô)`);
 const HZT=/[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef\u2014\u2026]/,HZG=new RegExp(HZT.source+'+','g'),HZX='.hanzi,script,style,textarea';
 function hzNode(t){const s=t.nodeValue;if(!HZT.test(s))return;const f=document.createDocumentFragment();let k=0,m;HZG.lastIndex=0;
  while((m=HZG.exec(s))){if(m.index>k)f.append(s.slice(k,m.index));const e=document.createElement('span');e.className='hanzi';e.textContent=m[0];f.append(e);k=m.index+m[0].length}
